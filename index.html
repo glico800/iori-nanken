@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>何県かな？</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1d63c9">
+  <meta name="description" content="何県か当てるクイズと、日本地図のパズル。47都道府県をぜんぶ集めよう。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="何県かな？">
+  <meta property="og:description" content="何県か当てるクイズと、日本地図のパズル。47都道府県をぜんぶ集めよう。">
+  <meta property="og:url" content="https://glico800.github.io/iori-nanken/">
+  <meta property="og:image" content="https://glico800.github.io/iori-nanken/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 地図、ピース、飛行機、キラキラは この canvas に かく。上に ボタンなどを かさねる -->
+<canvas id="cv" role="img" aria-label="日本地図"></canvas>
+
+<!-- 上の ボタン（タイトル いがいで 出る） -->
+<header id="bar" hidden><button id="toTitle" type="button">タイトル</button><div id="info"></div></header>
+<button id="mute" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+
+<!-- タイトル -->
+<section id="title">
+  <h1>何県かな？</h1>
+  <div class="space"></div>
+  <div id="menu">
+    <button id="goQuiz" type="button"><b>？</b>クイズ</button>
+    <button id="goPuzzle" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 18h15c-5-12 17-12 12 0h15v14c12-5 12 16 0 11v12H8V42c-9 4-9-14 0-10z" fill="#fff" stroke="#17213f" stroke-width="4" stroke-linejoin="round"/></svg>パズル</button>
+    <button id="goBook" type="button"></button>
+  </div>
+  <small>声：VOICEVOX:四国めたん／VOICEVOX:ずんだもん<br>地図：地球地図日本（国土地理院）を加工</small>
+</section>
+
+<!-- レベルを えらぶ -->
+<section id="levels" hidden><div id="lvGrid"></div></section>
+
+<!-- クイズ -->
+<section id="play" hidden>
+  <div id="scene"><div id="goods" hidden></div></div>
+  <div id="ctrl">
+    <p id="ask" aria-live="polite"></p>
+    <div id="ans"></div>
+    <button id="dunno" type="button">わからない</button>
+    <div id="fact" hidden><h2 id="factName"></h2><p id="factText"></p><button id="next" class="big" type="button">次へ</button></div>
+  </div>
+</section>
+
+<!-- パズル（ピースは canvas に かく） -->
+<section id="puzzle" hidden><div id="board"></div><div id="tray"></div></section>
+
+<!-- けっか -->
+<section id="result" hidden>
+  <div class="space" id="resMap"></div>
+  <div id="resBox"><h2 id="resHead"></h2><div id="resList"></div><p id="resGot"></p>
+    <div class="row"><button id="again" type="button"></button><button id="toLevels" type="button">レベルをえらぶ</button></div></div>
+</section>
+
+<!-- 図鑑 -->
+<section id="book" hidden><div class="space" id="bookMap"></div><div id="bookBar"><button id="wide" type="button">日本ぜんぶ</button><p id="bookMsg"></p></div></section>
+<div id="card" hidden><div id="cardBox"><h2 id="cardName"></h2><p id="cardArea"></p><div id="cardGoods"></div><p id="cardText"></p><button id="cardOk" class="big" type="button">閉じる</button></div></div>
+
+<script src="map.js"></script>
+<script src="data.js"></script>
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

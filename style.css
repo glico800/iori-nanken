@@ -1,0 +1,129 @@
+:root{color-scheme:light;--ink:#17213f;--sun:#ffd43b;--sea:#1d63c9;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:400 18px/1.4 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* 画面は 地図の 上に のせる。ボタンの ない ところは、下の canvas に さわれる */
+section{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
+section button,#ctrl,#lvGrid,#resBox{pointer-events:auto}
+.space{flex:1}
+h1,h2,p{margin:0;font-weight:400}
+h2{font-size:28px;line-height:1.25}
+p{text-wrap:balance;word-break:auto-phrase}
+rt{font-size:.42em;line-height:1}
+
+button{font:inherit;color:inherit;cursor:pointer;min-height:56px;padding:6px 16px;border-radius:18px;background:#fff;border:var(--line);box-shadow:0 5px 0 var(--ink);touch-action:manipulation}
+button:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.big{background:var(--sun);font-size:26px;min-height:64px}
+#mute{position:fixed;right:12px;top:12px;width:56px;padding:0;display:grid;place-items:center;z-index:3}
+#mute svg{width:28px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#bar{position:fixed;left:12px;right:80px;top:12px;display:flex;align-items:center;gap:12px;z-index:2;pointer-events:none}
+#bar button{pointer-events:auto;white-space:nowrap}
+#info{-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;flex:1;display:flex;justify-content:center;gap:7px;color:#fff;font-size:20px;white-space:nowrap}
+#info i{width:22px;height:22px;border-radius:50%;border:var(--line);background:#fff}
+#info i.now{scale:1.25;background:var(--sun)}
+#info i.ok{background:#36c26b}
+#info i.ng{background:#8fa3c4}
+
+/* タイトル */
+#title{padding:max(76px,9vh) 16px 14px;align-items:center;text-align:center}
+h1{font-size:clamp(54px,17vw,132px);line-height:1.05;white-space:nowrap;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:min(560px,100%)}
+#menu button{min-height:104px;font-size:30px;display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:8px;white-space:nowrap}
+#goQuiz{background:var(--sun)}
+#goQuiz b{font-weight:400;font-size:46px;line-height:1;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#goPuzzle{background:#ff7d6b}
+#goPuzzle svg{width:46px}
+#menu #goBook{grid-column:1/3;min-height:60px;font-size:21px}
+#title small{color:#fff;font-size:12px;line-height:1.5;margin-top:16px}
+
+/* レベル */
+#levels{padding:84px 14px 14px;background:#0f3f8fb8}
+#lvGrid{margin:auto;width:min(760px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:6px 4px 10px}
+#lvGrid button{position:relative;text-align:left;font-size:19px;line-height:1.25;padding:8px 12px;min-height:84px;background:linear-gradient(90deg,var(--c) 12px,#fff 12px);padding-left:24px}
+#lvGrid small{display:block;font-size:14px}
+#lvGrid .now{background:linear-gradient(90deg,var(--c) 12px,var(--sun) 12px)}
+#lvGrid i{position:absolute;right:8px;top:4px;font-style:normal;font-size:24px;color:#f0a400;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+
+/* クイズ。たて長は 上に 地図、下に ボタン */
+#play,#puzzle{padding-top:80px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#scene{display:grid;place-items:center;padding:6px 14px}
+#goods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(620px,100%)}
+#goods div,#cardGoods div{background:#fff;border:var(--line);border-radius:20px;padding:10px 4px 12px;text-align:center;font-size:15px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+#goods div{animation:pop .25s cubic-bezier(.3,1.5,.5,1) backwards}
+#goods div:nth-child(2){animation-delay:.07s}#goods div:nth-child(3){animation-delay:.14s}
+#goods b,#cardGoods b{display:block;font:400 clamp(44px,14vw,84px)/1.25 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#ctrl{padding:0 16px 20px;display:grid;gap:13px;width:min(640px,100%);margin:0 auto;min-height:330px;align-content:end}
+#ctrl.slim{min-height:0}
+#ask{justify-self:center;background:var(--ink);color:#fff;border-radius:99px;padding:6px 22px;font-size:23px;text-align:center}
+#ans{display:grid;gap:14px}
+#ans.n3,#ans.n4{grid-template-columns:1fr 1fr}
+#ans.n3 button:first-child{grid-column:1/3}
+#ans button{min-height:80px;font-size:30px;line-height:1.2;padding:4px 6px}
+#ans button.long{font-size:24px}
+#ans button.ok{background:#36c26b;color:#fff}
+#dunno{justify-self:center;min-width:190px;background:#dbe6f7}
+#fact{background:#fff;border:var(--line);border-radius:22px;padding:14px 16px 18px;text-align:center;display:grid;gap:10px;animation:pop .25s cubic-bezier(.3,1.5,.5,1)}
+#factText,#cardText{font-size:20px;line-height:1.5}
+.shake{animation:shake .3s linear}
+@keyframes shake{25%{translate:-9px}50%{translate:9px}75%{translate:-6px}}
+@keyframes pop{from{scale:.7}}
+
+/* パズル */
+#puzzle{grid-template-rows:minmax(0,1fr) minmax(210px,32%)}
+#board{margin:4px 12px 10px}
+
+/* けっか */
+#result{padding-top:80px}
+#resBox{background:#fff;border-top:var(--line);border-radius:28px 28px 0 0;padding:18px 16px 22px;display:grid;gap:12px;justify-items:center;text-align:center;animation:up .3s ease-out}
+@keyframes up{from{translate:0 100%}}
+#resHead{font-size:34px}
+#resList{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#resList span{border:var(--line);border-radius:12px;padding:3px 10px;font-size:17px;background:var(--c)}
+#resList span.ng{background:#d5dbe6}
+.row{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;width:min(520px,100%)}
+#again{background:var(--sun);font-size:22px;min-height:68px}
+#toLevels{font-size:16px;padding-inline:4px}
+
+/* 図鑑 */
+#book{padding-top:80px}
+#bookBar{display:flex;gap:14px;align-items:center;justify-content:center;padding:8px 14px 22px;min-height:86px;color:#fff;font-size:20px;text-align:center}
+#wide{flex:none;color:var(--ink)}
+#bookMsg{-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#card{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#17213f99;padding:16px}
+#cardBox{background:#fff;border:var(--line);border-radius:26px;padding:20px 16px;width:min(500px,100%);max-height:100%;overflow:auto;text-align:center;display:grid;gap:12px;justify-items:center;animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+#cardName{font-size:36px}
+#cardGoods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+#cardGoods div{border-width:2px}
+#cardGoods b{font-size:44px}
+#cardOk{min-width:200px}
+
+@media (min-width:700px) and (min-height:521px){
+  body{font-size:21px}#lvGrid button{font-size:24px;min-height:100px}#lvGrid small{font-size:16px}#goods div{font-size:21px}#menu{width:min(680px,100%)}#menu button{font-size:38px}
+}
+/* よこ長：左に 地図、右に ボタン */
+@media (orientation:landscape){
+  #play{grid-template:minmax(0,1fr)/minmax(0,1.3fr) minmax(0,1fr)}
+  #ctrl{align-content:center;min-height:0;padding:0 20px 14px 6px}
+  #puzzle{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(0,1fr)}
+  #result{display:grid;grid-template-columns:1fr 1fr;padding:80px 16px 16px;align-items:center}
+  #resMap{height:100%}
+  #resBox{border:var(--line);border-radius:28px}
+  #title{align-items:flex-start;padding:7vh 5vw 14px;text-align:left}
+  h1{font-size:min(11vw,22vh)}
+  #menu{width:min(46vw,560px)}
+}
+/* スマホの よこ */
+@media (orientation:landscape) and (max-height:520px){
+  button{min-height:46px}h1{-webkit-text-stroke-width:10px}h2{font-size:21px}.big{min-height:48px;font-size:20px}
+  #menu{gap:10px}#menu button{min-height:64px;font-size:23px}#menu #goBook{min-height:44px;font-size:17px}#title small{margin-top:10px;font-size:11px}
+  #play,#puzzle,#result,#book{padding-top:64px}#levels{padding-top:70px}#lvGrid{grid-template-columns:repeat(3,1fr);width:100%}#lvGrid button{min-height:64px;font-size:17px}
+  #ctrl{gap:8px;padding-bottom:10px}#ask{font-size:17px;padding:3px 14px}#ans{gap:9px}#ans button{min-height:56px;font-size:21px}#fact{padding:8px 10px 12px;gap:6px}#factText,#cardText{font-size:16px}
+  #goods b{font-size:48px}
+  #resBox{padding:10px 12px 14px;gap:8px}#resHead{font-size:24px}#resList span{font-size:13px;padding:1px 7px}#again{min-height:48px;font-size:17px}#toLevels{font-size:13px}
+  #bookBar{min-height:56px;padding:4px 14px 10px;font-size:16px}#cardBox{padding:10px;gap:6px}#cardName{font-size:24px}#cardGoods b{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
